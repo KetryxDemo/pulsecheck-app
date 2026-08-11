@@ -38,6 +38,14 @@ When('a second inconclusive classification is received', function () {
   this.prompt = this.session.onResult('inconclusive');
 });
 
+When('a third inconclusive classification is received', function () {
+  this.prompt = this.session.onResult('inconclusive');
+});
+
+Then('no immediate re-record prompt is offered', function () {
+  assert.notEqual(this.prompt, 're-record-now');
+});
+
 Then('the user is prompted to {string}', function (expected) {
   assert.equal(this.prompt, expected);
 });

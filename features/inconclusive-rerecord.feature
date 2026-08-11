@@ -9,3 +9,5 @@ Feature: Re-record prompt after inconclusive results
     Then the user is prompted to "re-record-now"
     When a second inconclusive classification is received
     Then the user is prompted to "retry-later"
+    When a third inconclusive classification is received
+    Then no immediate re-record prompt is offered
