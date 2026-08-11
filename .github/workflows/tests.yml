@@ -1,0 +1,36 @@
+name: Acceptance tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      ketryx-version:
+        description: 'Ketryx version ID to report results against'
+        required: true
+        default: 'KXVSN01KZREYBSJE76BWZNEKXPSEJFS'
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Cucumber acceptance tests
+        run: mkdir -p reports && npm test
+
+      - name: Report results to Ketryx
+        if: always()
+        uses: Ketryx/ketryx-github-action@v1
+        with:
+          ketryx-url: https://demo.ketryx.com
+          project: KXPRJ01KZREPS1DETP8GQ1FSX260KF3
+          version: ${{ inputs.ketryx-version }}
+          api-key: ${{ secrets.KETRYX_API_KEY }}
+          build-name: pulsecheck-acceptance
+          test-cucumber-path: reports/cucumber-report.json

@@ -1,0 +1,13 @@
+{
+  "name": "pulsecheck-app",
+  "version": "1.0.0",
+  "description": "PulseCheck - wearable single-lead ECG analysis app (demo)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "cucumber-js features --format json:reports/cucumber-report.json --format progress"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0"
+  }
+}
