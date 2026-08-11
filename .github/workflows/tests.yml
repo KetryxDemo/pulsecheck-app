@@ -24,6 +24,25 @@ jobs:
       - name: Run Cucumber acceptance tests
         run: mkdir -p reports && npm test
 
+      # The @tests tags live in the .feature sources, where the Ketryx repo
+      # scan turns them into Test Case -> Requirement trace links. Stripping
+      # them from the runtime report makes executions attach to those Test
+      # Cases by scenario identity, without creating duplicate bare AT links
+      # on the requirements.
+      - name: Strip trace tags from report
+        run: |
+          node -e "
+            const fs = require('fs');
+            const p = 'reports/cucumber-report.json';
+            const r = JSON.parse(fs.readFileSync(p, 'utf8'));
+            for (const feat of r) {
+              for (const el of feat.elements || []) {
+                el.tags = (el.tags || []).filter(t => !t.name.startsWith('@tests:'));
+              }
+            }
+            fs.writeFileSync(p, JSON.stringify(r));
+          "
+
       - name: Report results to Ketryx
         if: always()
         uses: Ketryx/ketryx-github-action@v1
